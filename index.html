@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Tails Adoption</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+
+  <div class="wrapper">
+    <header>
+      <h1>🐶 Happy Tails Adoption</h1>
+      <p>Adopt love, one paw at a time!</p>
+    </header>
+
+    <section class="gallery">
+      <h2>Available Breeds</h2>
+      <div class="items">
+        <div class="item">
+          <img src="https://t4.ftcdn.net/jpg/02/90/84/47/360_F_290844781_V4hoIL3E291xvY5nEL7NCaWIoCIQxHfI.jpg" alt="Labrador Retriever">
+          <p>🐕 Labrador Retriever</p>
+        </div>
+        <div class="item">
+          <img src="https://www.allthingsdogs.com/wp-content/uploads/2019/06/Pocket-Beagle-Puppy.jpg" alt="Beagle">
+          <p>🐾 Beagle</p>
+        </div>
+        <div class="item">
+          <img src="https://www.k9web.com/wp-content/uploads/2019/03/Mini-Golden-Retrievers.jpg" alt="Golden Retriever">
+          <p>🦴 Golden Retriever</p>
+        </div>
+        <div class="item">
+          <img src="https://i.redd.it/irsdre6cams61.jpg" alt="Siberian Husky">
+          <p>❄️ Siberian Husky</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="signup">
+      <h2>Interested in Adopting?</h2>
+      <form id="signupForm">
+        <input type="text" id="name" placeholder="Your Name" required />
+        <input type="email" id="email" placeholder="Your Email" required />
+        <button type="submit">Join Adoption List 🐾</button>
+      </form>
+      <div id="thankYouMsg" class="hidden"></div>
+      <p class="contact-msg">📩 Please contact us at: <strong>happytails@adopt.com</strong></p>
+    </section>
+  </div>
+
+  <!-- Modal -->
+  <div id="imageModal">
+    <span class="close-btn">&times;</span>
+    <img src="" alt="Full Dog Image" />
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      $("#signupForm").submit(function (e) {
+        e.preventDefault();
+        const name = $("#name").val();
+        $("#thankYouMsg").html(`<p>Thanks, <strong>${name}</strong>! We’ll get in touch soon 🐶</p>`);
+        $("#thankYouMsg").fadeIn(800).delay(3000).fadeOut(800);
+        $("#signupForm")[0].reset();
+      });
+
+      $(".item").hover(
+        function () {
+          $(this).addClass("highlight");
+        },
+        function () {
+          $(this).removeClass("highlight");
+        }
+      );
+
+      $(".item img").click(function () {
+        const src = $(this).attr("src");
+        $("#imageModal img").attr("src", src).css("visibility", "visible");
+        $("#imageModal").addClass("show").hide().fadeIn(300);
+      });
+
+      $(".close-btn").click(function () {
+        $("#imageModal").fadeOut(300, function () {
+          $("#imageModal img").attr("src", "");
+          $("#imageModal").removeClass("show");
+        });
+      });
+
+      $("#imageModal").click(function (e) {
+        if (e.target.id === "imageModal") {
+          $(this).fadeOut(300, function () {
+            $("#imageModal img").attr("src", "");
+            $("#imageModal").removeClass("show");
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
