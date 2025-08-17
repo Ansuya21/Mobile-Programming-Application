@@ -1,0 +1,106 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Poppins', sans-serif;
+}
+
+.btn-danger {
+  background-color: #d90429;
+  border-color: #d90429;
+  transition: background-color 0.3s ease;
+}
+
+.btn-danger:hover {
+  background-color: #b60322;
+  border-color: #b60322;
+}
+
+.card-img-top {
+  object-fit: cover;
+  height: 200px;
+}
+
+.navbar-brand {
+  font-family: 'Pacifico', cursive;
+  font-size: 1.8rem;
+}
+
+footer a {
+  color: #d90429;
+}
+
+footer a:hover {
+  color: #ff3c57;
+}
+
+/* ------------------ MOBILE RESPONSIVE FIXES ------------------ */
+@media (max-width: 768px) {
+  .navbar-nav {
+    text-align: center;
+    gap: 10px;
+  }
+
+  .hero {
+    padding: 2rem 1rem;
+    margin: 1rem;
+  }
+
+  .hero h2 {
+    font-size: 1.8rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .about-teaser {
+    margin: 2rem 1rem;
+    padding: 0 1rem;
+  }
+
+  .dog-card img {
+    height: 150px;
+  }
+
+  .dog-card h3 {
+    font-size: 1.2rem;
+  }
+
+  .adoption-section {
+    margin: 2rem 1rem;
+    padding: 1.5rem 1rem;
+  }
+
+  footer .social-links {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-brand {
+    font-size: 1.5rem;
+  }
+
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .dog-card img {
+    height: 130px;
+  }
+
+  .dog-card p {
+    font-size: 0.9rem;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+  }
+}
